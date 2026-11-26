@@ -1,4 +1,4 @@
-# Tomáš Soušek — Portfolio
+# Tomáš Soušek Portfolio
 
 A one-page personal portfolio built with [Astro](https://astro.build) and
 [Tailwind CSS](https://tailwindcss.com). Fully static, no client-side framework,
@@ -56,10 +56,10 @@ npm run build:cv
 
 ## Assets
 
-- `public/og.png` — social preview image (1200×630). Regenerate by taking a
+- `public/og.png`: social preview image (1200×630). Regenerate by taking a
   screenshot of the hero at that size.
-- `public/favicon.svg` and `public/apple-touch-icon.png` — monogram icons.
-- `public/projects/*.webp` — project covers (1440×900).
+- `public/favicon.svg` and `public/apple-touch-icon.png`: monogram icons.
+- `public/projects/*.webp`: project covers (1440×900).
 - The site uses self-hosted Fontsource webfonts, so no requests go to Google
   Fonts.
 

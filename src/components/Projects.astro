@@ -1,6 +1,6 @@
 ---
 import Icon from "./Icon.astro";
-import { otherProjects, projects, site } from "../data/site";
+import { projects, site } from "../data/site";
 ---
 
 <section id="work" class="section">
@@ -10,7 +10,7 @@ import { otherProjects, projects, site } from "../data/site";
       data-reveal
     >
       <div>
-        <p class="eyebrow">01 — Selected work</p>
+        <p class="eyebrow">Selected work</p>
         <h2 class="section-title mt-4">Things I've built</h2>
       </div>
       <a
@@ -40,7 +40,7 @@ import { otherProjects, projects, site } from "../data/site";
                   !imageFirst && "lg:order-last",
                 ]}
                 data-reveal
-                aria-label={`${project.title} — ${primary.label}`}
+                aria-label={`${project.title}: ${primary.label}`}
               >
                 <img
                   src={project.image}
@@ -54,19 +54,7 @@ import { otherProjects, projects, site } from "../data/site";
               </a>
 
               <div class:list={["lg:col-span-5", imageFirst ? "lg:pl-2" : "lg:pr-2"]} data-reveal>
-                <div
-                  class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.6875rem] uppercase tracking-wide"
-                >
-                  <span class="text-faint">{project.index}</span>
-                  {project.metric && (
-                    <>
-                      <span class="text-line" aria-hidden="true">/</span>
-                      <span class="text-muted">{project.metric}</span>
-                    </>
-                  )}
-                </div>
-
-                <h3 class="mt-4 text-[1.9rem] leading-tight md:text-[2.25rem]">
+                <h3 class="text-[1.9rem] leading-tight md:text-[2.25rem]">
                   {project.title}
                 </h3>
                 <p class="mt-2 text-sm text-muted">
@@ -108,36 +96,6 @@ import { otherProjects, projects, site } from "../data/site";
           );
         })
       }
-    </div>
-
-    <div class="mt-8 border-t border-line pt-10" data-reveal>
-      <p class="eyebrow">More on GitHub</p>
-      <ul class="mt-5 grid gap-x-10 sm:grid-cols-2">
-        {
-          otherProjects.map((project) => (
-            <li class="border-b border-line/70">
-              <a
-                href={project.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="group flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-              >
-                <span class="min-w-0">
-                  <span class="text-[0.95rem] font-medium transition-colors group-hover:text-accent">
-                    {project.name}
-                  </span>
-                  <span class="mt-0.5 block text-sm leading-snug text-muted">
-                    {project.description}
-                  </span>
-                </span>
-                <span class="shrink-0 font-mono text-[0.625rem] uppercase tracking-wide text-faint">
-                  {project.stack}
-                </span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
     </div>
   </div>
 </section>

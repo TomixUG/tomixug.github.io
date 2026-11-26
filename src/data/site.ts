@@ -4,7 +4,6 @@ export type ProjectLink = {
 };
 
 export type Project = {
-  index: string;
   title: string;
   subtitle: string;
   description: string;
@@ -12,7 +11,6 @@ export type Project = {
   stack: string[];
   image: string;
   imageAlt: string;
-  metric?: string;
   links: ProjectLink[];
 };
 
@@ -35,13 +33,6 @@ export type Education = {
 export type SkillGroup = {
   label: string;
   items: string[];
-};
-
-export type OtherProject = {
-  name: string;
-  description: string;
-  stack: string;
-  href: string;
 };
 
 export const site = {
@@ -71,7 +62,6 @@ export const heroFacts = [
 
 export const projects: Project[] = [
   {
-    index: "01",
     title: "Driving School Tests",
     subtitle: "Autoškola testy 2026",
     description:
@@ -84,7 +74,6 @@ export const projects: Project[] = [
     stack: ["Flutter", "Dart", "SQLite"],
     image: "/projects/drivingschool.webp",
     imageAlt: "Driving School Tests app icon on a purple background",
-    metric: "30k+ downloads",
     links: [
       {
         label: "Google Play",
@@ -93,11 +82,10 @@ export const projects: Project[] = [
     ],
   },
   {
-    index: "02",
     title: "Staval",
     subtitle: "Website for a construction company",
     description:
-      "A responsive marketing site for a Czech construction company covering electrical installations, building work and water systems — from the service overview through to a project gallery and contact details.",
+      "A responsive marketing site for a Czech construction company covering electrical installations, building work and water systems, from the service overview through to a project gallery and contact details.",
     highlights: [
       "Live production site for a real client",
       "Mobile-first layout with a project gallery",
@@ -109,7 +97,6 @@ export const projects: Project[] = [
     links: [{ label: "staval.cz", href: "https://staval.cz/" }],
   },
   {
-    index: "03",
     title: "Food For Thought",
     subtitle: "School project about eating healthy",
     description:
@@ -129,42 +116,15 @@ export const projects: Project[] = [
   },
 ];
 
-export const otherProjects: OtherProject[] = [
-  {
-    name: "School Tool",
-    description: "A small web tool for more productive learning.",
-    stack: "JavaScript",
-    href: "https://github.com/TomixUG/school-tool",
-  },
-  {
-    name: "Volby 2023",
-    description: "Interactive visualiser for Czech election results.",
-    stack: "Svelte",
-    href: "https://github.com/TomixUG/volby",
-  },
-  {
-    name: "NXP Cup",
-    description: "Autonomous model car firmware for the NXP Cup competition.",
-    stack: "C++",
-    href: "https://github.com/TomixUG/nxp-cup",
-  },
-  {
-    name: "Dotfiles",
-    description: "My Arch Linux setup, window manager and shell configuration.",
-    stack: "Shell",
-    href: "https://github.com/TomixUG/dotfiles",
-  },
-];
-
 export const about = [
-  "I'm an IT student at FIT VUT in Brno, Czechia. I got into computing through a technical high school in Frenštát pod Radhoštěm, and I've been building things ever since — mobile apps, web frontends, and a fair amount of Linux and network plumbing along the way.",
-  "Alongside my studies I create cybersecurity teaching materials for high schools at Moravskoslezská Technologická Akademie: designing TryHackMe labs and maintaining the Linux, Windows and Active Directory environments behind them.",
-  "I like work that ships — real users, real clients, real constraints. Away from the keyboard I run Arch Linux, tinker with self-hosting and dotfiles, and am working my way through the CCNA track.",
+  "I'm an IT student at FIT VUT in Brno, Czechia. I got into computing through a technical high school in Frenštát pod Radhoštěm, and I've been building things ever since: mobile apps, web frontends, and a fair amount of Linux and network plumbing along the way.",
+  "Alongside my studies I create cybersecurity teaching materials for high schools at Moravskoslezská Technologická Akademie, designing TryHackMe labs and maintaining the Linux, Windows and Active Directory environments behind them.",
+  "I like work that ships: real users, real clients, real constraints. Away from the keyboard I run Arch Linux, tinker with self-hosting and dotfiles, and am working my way through the CCNA track.",
 ];
 
 export const aboutFacts = [
   { label: "Location", value: "Nový Jičín, Czechia" },
-  { label: "Education", value: "FIT VUT Brno, 2024–present" },
+  { label: "Education", value: "FIT VUT Brno, since 2024" },
   { label: "Languages", value: "Czech (native), English (C1)" },
   { label: "Certifications", value: "CCNA ITN, CCNA SRWE" },
 ];
@@ -173,7 +133,7 @@ export const experience: Role[] = [
   {
     company: "Moravskoslezská Technologická Akademie",
     role: "Cybersecurity content creator",
-    period: "Jun 2024 — Present",
+    period: "Jun 2024 to Present",
     location: "Bruntál, Czechia",
     points: [
       "Create cybersecurity teaching materials and practical exercises for secondary schools.",
@@ -184,7 +144,7 @@ export const experience: Role[] = [
   {
     company: "Varroc Lighting Systems",
     role: "Software development intern",
-    period: "Jul 2022 — Aug 2022",
+    period: "Jul 2022 to Aug 2022",
     location: "Nový Jičín, Czechia",
     points: [
       "Designed and built a device for measuring light intensity, colour and temperature.",
@@ -241,8 +201,8 @@ export const skillGroups: SkillGroup[] = [
 export const education: Education[] = [
   {
     school: "Brno University of Technology",
-    programme: "BSc Information Technology — FIT VUT",
-    period: "Sep 2024 — Present",
+    programme: "BSc Information Technology, FIT VUT",
+    period: "Sep 2024 to Present",
     location: "Brno, Czechia",
     points:
       "Coursework: data structures, algorithms, databases, computer networks, operating systems, embedded systems.",
@@ -250,7 +210,7 @@ export const education: Education[] = [
   {
     school: "Secondary School of Electrical Engineering and IT",
     programme: "Information Technology",
-    period: "Sep 2020 — Jun 2024",
+    period: "Sep 2020 to Jun 2024",
     location: "Frenštát pod Radhoštěm, Czechia",
     points:
       "Coursework: programming, microcontrollers, databases, operating systems, telecommunications, Cisco networking.",
