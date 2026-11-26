@@ -1,12 +1,9 @@
 @import "@fontsource-variable/inter";
-@import "@fontsource/instrument-serif/400.css";
-@import "@fontsource/instrument-serif/400-italic.css";
 @import "@fontsource-variable/jetbrains-mono";
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", ui-serif, Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", monospace;
 
   --color-paper: #faf9f7;
@@ -16,7 +13,6 @@
   --color-line: #e4e0d8;
   --color-soft: #f2f0ea;
   --color-accent: #0f766e;
-  --color-accent-soft: #e7f2f0;
 }
 
 @layer base {
@@ -55,10 +51,10 @@
   h1,
   h2,
   h3 {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    line-height: 1;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
   }
 
   p {
@@ -106,8 +102,8 @@
   }
 
   .section-title {
-    font-size: clamp(2.25rem, 5vw, 3.5rem);
-    letter-spacing: -0.03em;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.04em;
   }
 
   .link-quiet {
@@ -126,26 +122,12 @@
     background-size: 100% 2px;
   }
 
-  .tag {
-    display: inline-flex;
-    align-items: center;
-    border: 1px solid var(--color-line);
-    border-radius: 999px;
-    padding: 0.25rem 0.65rem;
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.01em;
-    color: var(--color-muted);
-    background-color: var(--color-paper);
-    white-space: nowrap;
-  }
-
   .btn {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     border: 1px solid var(--color-ink);
-    border-radius: 999px;
+    border-radius: 3px;
     padding: 0.6rem 1.15rem;
     font-size: 0.875rem;
     font-weight: 500;

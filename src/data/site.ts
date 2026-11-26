@@ -21,7 +21,6 @@ export type Role = {
   role: string;
   period: string;
   location: string;
-  current?: boolean;
   points: string[];
 };
 
@@ -174,9 +173,8 @@ export const experience: Role[] = [
   {
     company: "Moravskoslezská Technologická Akademie",
     role: "Cybersecurity content creator",
-    period: "Jun 2024 — present",
+    period: "Jun 2024 — Present",
     location: "Bruntál, Czechia",
-    current: true,
     points: [
       "Create cybersecurity teaching materials and practical exercises for secondary schools.",
       "Design hands-on labs in TryHackMe using Linux and Windows virtual machines.",
@@ -244,7 +242,7 @@ export const education: Education[] = [
   {
     school: "Brno University of Technology",
     programme: "BSc Information Technology — FIT VUT",
-    period: "Sep 2024 — present",
+    period: "Sep 2024 — Present",
     location: "Brno, Czechia",
     points:
       "Coursework: data structures, algorithms, databases, computer networks, operating systems, embedded systems.",

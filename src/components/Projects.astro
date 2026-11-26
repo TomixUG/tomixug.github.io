@@ -54,22 +54,22 @@ import { otherProjects, projects, site } from "../data/site";
               </a>
 
               <div class:list={["lg:col-span-5", imageFirst ? "lg:pl-2" : "lg:pr-2"]} data-reveal>
-                <div class="flex items-center gap-3">
-                  <span class="font-mono text-[0.6875rem] text-faint">
-                    {project.index}
-                  </span>
-                  <span class="h-px w-7 bg-line" aria-hidden="true"></span>
+                <div
+                  class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.6875rem] uppercase tracking-wide"
+                >
+                  <span class="text-faint">{project.index}</span>
                   {project.metric && (
-                    <span class="rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[0.625rem] font-medium uppercase tracking-wide text-accent">
-                      {project.metric}
-                    </span>
+                    <>
+                      <span class="text-line" aria-hidden="true">/</span>
+                      <span class="text-muted">{project.metric}</span>
+                    </>
                   )}
                 </div>
 
-                <h3 class="mt-5 text-[2rem] leading-none md:text-[2.5rem]">
+                <h3 class="mt-4 text-[1.9rem] leading-tight md:text-[2.25rem]">
                   {project.title}
                 </h3>
-                <p class="mt-2 font-serif text-lg italic text-muted">
+                <p class="mt-2 text-sm text-muted">
                   {project.subtitle}
                 </p>
 
@@ -86,11 +86,9 @@ import { otherProjects, projects, site } from "../data/site";
                   ))}
                 </ul>
 
-                <div class="mt-5 flex flex-wrap gap-2">
-                  {project.stack.map((tech) => (
-                    <span class="tag">{tech}</span>
-                  ))}
-                </div>
+                <p class="mt-5 font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-muted">
+                  {project.stack.join(" / ")}
+                </p>
 
                 <div class="mt-6 flex flex-wrap items-center gap-5">
                   {project.links.map((link) => (
@@ -122,14 +120,14 @@ import { otherProjects, projects, site } from "../data/site";
                 href={project.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group flex items-baseline justify-between gap-4 py-3.5"
+                class="group flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
               >
                 <span class="min-w-0">
-                  <span class="text-[0.95rem] transition-colors group-hover:text-accent">
+                  <span class="text-[0.95rem] font-medium transition-colors group-hover:text-accent">
                     {project.name}
                   </span>
-                  <span class="mt-0.5 block text-sm text-muted sm:mt-0 sm:inline sm:pl-1.5">
-                    — {project.description}
+                  <span class="mt-0.5 block text-sm leading-snug text-muted">
+                    {project.description}
                   </span>
                 </span>
                 <span class="shrink-0 font-mono text-[0.625rem] uppercase tracking-wide text-faint">
