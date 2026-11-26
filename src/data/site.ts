@@ -53,13 +53,6 @@ export const nav = [
   { label: "Contact", href: "#contact" },
 ];
 
-export const heroFacts = [
-  { label: "Based in", value: "Czechia" },
-  { label: "Studying at", value: "FIT VUT Brno" },
-  { label: "English", value: "C1" },
-  { label: "Google Play", value: "30k+ downloads" },
-];
-
 export const projects: Project[] = [
   {
     title: "Driving School Tests",

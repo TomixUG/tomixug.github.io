@@ -6,15 +6,13 @@ const year = new Date().getFullYear();
 ---
 
 <section id="contact" class="bg-ink text-paper">
-  <div class="wrap py-20 md:py-28">
-    <p class="eyebrow text-paper/55" data-reveal>Contact</p>
-
-    <div class="mt-5 grid gap-8 md:grid-cols-12 md:items-end" data-reveal>
+  <div class="wrap py-12 md:py-16">
+    <div class="grid gap-8 md:grid-cols-12 md:items-end" data-reveal>
       <div class="md:col-span-7">
         <h2 class="text-[clamp(3.25rem,9vw,6.5rem)] leading-[0.9] tracking-[-0.04em]">
           Let's talk.
         </h2>
-        <p class="mt-6 max-w-md text-[1.02rem] leading-relaxed text-paper/65">
+        <p class="mt-4 max-w-md text-[1.02rem] leading-relaxed text-paper/65">
           I'm open to internships, freelance work and interesting collaborations.
           Email is the fastest way to reach me.
         </p>
@@ -40,7 +38,7 @@ const year = new Date().getFullYear();
         </a>
         <a
           href={`mailto:${site.email}`}
-          class="mt-1 font-mono text-[0.6875rem] tracking-wide text-paper/55 transition-colors hover:text-paper/85"
+          class="mt-1 text-xs text-paper/55 transition-colors hover:text-paper/85"
         >
           {site.email}
         </a>
@@ -48,11 +46,11 @@ const year = new Date().getFullYear();
     </div>
 
     <div
-      class="mt-16 flex flex-col gap-3 border-t border-paper/15 pt-6 text-[0.6875rem] text-paper/55 sm:flex-row sm:items-center sm:justify-between md:mt-24"
+      class="mt-12 flex flex-col gap-3 border-t border-paper/15 pt-5 text-xs text-paper/55 sm:flex-row sm:items-center sm:justify-between md:mt-16"
     >
       <p>© {year} Tomáš Soušek</p>
-      <p class="font-mono uppercase tracking-wide">
-        Built with Astro · Tailwind CSS
+      <p>
+        Built with Astro and Tailwind CSS
       </p>
       <a
         href="#top"

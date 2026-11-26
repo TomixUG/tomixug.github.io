@@ -9,10 +9,7 @@ import { projects, site } from "../data/site";
       class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
       data-reveal
     >
-      <div>
-        <p class="eyebrow">Selected work</p>
-        <h2 class="section-title mt-4">Things I've built</h2>
-      </div>
+      <h2 class="section-title">Things I've built</h2>
       <a
         href={`${site.github}?tab=repositories`}
         target="_blank"
@@ -24,13 +21,13 @@ import { projects, site } from "../data/site";
       </a>
     </header>
 
-    <div class="mt-14 md:mt-20">
+    <div class="mt-8 md:mt-10">
       {
         projects.map((project, i) => {
           const primary = project.links[0];
           const imageFirst = i % 2 === 0;
           return (
-            <article class="grid gap-6 border-t border-line py-10 first:border-t-0 first:pt-0 lg:grid-cols-12 lg:items-start lg:gap-12 lg:py-14">
+            <article class="grid gap-6 border-t border-line py-8 first:border-t-0 first:pt-0 lg:grid-cols-12 lg:items-start lg:gap-12 lg:py-10">
               <a
                 href={primary.href}
                 target="_blank"
@@ -74,11 +71,11 @@ import { projects, site } from "../data/site";
                   ))}
                 </ul>
 
-                <p class="mt-5 font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-muted">
-                  {project.stack.join(" / ")}
+                <p class="mt-5 text-sm text-muted">
+                  {project.stack.join(", ")}
                 </p>
 
-                <div class="mt-6 flex flex-wrap items-center gap-5">
+                <div class="mt-5 flex flex-wrap items-center gap-5">
                   {project.links.map((link) => (
                     <a
                       href={link.href}
