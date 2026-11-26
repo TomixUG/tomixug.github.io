@@ -1,0 +1,145 @@
+---
+import Icon from "./Icon.astro";
+import { otherProjects, projects, site } from "../data/site";
+---
+
+<section id="work" class="section">
+  <div class="wrap">
+    <header
+      class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
+      data-reveal
+    >
+      <div>
+        <p class="eyebrow">01 — Selected work</p>
+        <h2 class="section-title mt-4">Things I've built</h2>
+      </div>
+      <a
+        href={`${site.github}?tab=repositories`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="link-quiet inline-flex items-center gap-1.5 text-sm text-muted"
+      >
+        All projects on GitHub
+        <Icon name="arrow-up-right" size={14} />
+      </a>
+    </header>
+
+    <div class="mt-14 md:mt-20">
+      {
+        projects.map((project, i) => {
+          const primary = project.links[0];
+          const imageFirst = i % 2 === 0;
+          return (
+            <article class="grid gap-6 border-t border-line py-10 first:border-t-0 first:pt-0 lg:grid-cols-12 lg:items-start lg:gap-12 lg:py-14">
+              <a
+                href={primary.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class:list={[
+                  "group relative block overflow-hidden rounded-[5px] border border-line bg-soft lg:col-span-7",
+                  !imageFirst && "lg:order-last",
+                ]}
+                data-reveal
+                aria-label={`${project.title} — ${primary.label}`}
+              >
+                <img
+                  src={project.image}
+                  alt={project.imageAlt}
+                  width="1440"
+                  height="900"
+                  loading={i === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                  class="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                />
+              </a>
+
+              <div class:list={["lg:col-span-5", imageFirst ? "lg:pl-2" : "lg:pr-2"]} data-reveal>
+                <div class="flex items-center gap-3">
+                  <span class="font-mono text-[0.6875rem] text-faint">
+                    {project.index}
+                  </span>
+                  <span class="h-px w-7 bg-line" aria-hidden="true"></span>
+                  {project.metric && (
+                    <span class="rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[0.625rem] font-medium uppercase tracking-wide text-accent">
+                      {project.metric}
+                    </span>
+                  )}
+                </div>
+
+                <h3 class="mt-5 text-[2rem] leading-none md:text-[2.5rem]">
+                  {project.title}
+                </h3>
+                <p class="mt-2 font-serif text-lg italic text-muted">
+                  {project.subtitle}
+                </p>
+
+                <p class="mt-4 text-[0.95rem] leading-relaxed text-muted">
+                  {project.description}
+                </p>
+
+                <ul class="mt-5 space-y-1.5">
+                  {project.highlights.map((highlight) => (
+                    <li class="flex gap-2.5 text-sm text-ink/80">
+                      <span class="mt-[0.55rem] h-px w-3 shrink-0 bg-accent" aria-hidden="true" />
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="mt-5 flex flex-wrap gap-2">
+                  {project.stack.map((tech) => (
+                    <span class="tag">{tech}</span>
+                  ))}
+                </div>
+
+                <div class="mt-6 flex flex-wrap items-center gap-5">
+                  {project.links.map((link) => (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="link-quiet inline-flex items-center gap-1.5 text-sm font-medium"
+                    >
+                      {link.label}
+                      <Icon name="arrow-up-right" size={13} />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <div class="mt-8 border-t border-line pt-10" data-reveal>
+      <p class="eyebrow">More on GitHub</p>
+      <ul class="mt-5 grid gap-x-10 sm:grid-cols-2">
+        {
+          otherProjects.map((project) => (
+            <li class="border-b border-line/70">
+              <a
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex items-baseline justify-between gap-4 py-3.5"
+              >
+                <span class="min-w-0">
+                  <span class="text-[0.95rem] transition-colors group-hover:text-accent">
+                    {project.name}
+                  </span>
+                  <span class="mt-0.5 block text-sm text-muted sm:mt-0 sm:inline sm:pl-1.5">
+                    — {project.description}
+                  </span>
+                </span>
+                <span class="shrink-0 font-mono text-[0.625rem] uppercase tracking-wide text-faint">
+                  {project.stack}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
